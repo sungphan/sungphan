@@ -56,7 +56,7 @@ jobs:
           target_branch: output
           build_dir: .
           commit_message: "Update snake animations"
-          author: "sung2708 <aki18082002@gmail.com>"
+          author: "sungphan <aki18082002@gmail.com>"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
