@@ -5,6 +5,10 @@ on:
     - cron: "0 3 * * *"
   workflow_dispatch:
 
+concurrency:
+  group: update-readme-stats
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -13,6 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
 
       - uses: stats-organization/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21 # v2
         with:
@@ -36,4 +43,5 @@ jobs:
           git config user.email "aki18082002@gmail.com"
           git add profile/stats.svg profile/top-langs.svg
           git diff --cached --quiet || git commit -m "Update README stats"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
