@@ -31,7 +31,7 @@
 <div align="center">
     <img src="https://skillicons.dev/icons?i=vscode,neovim,docker,bash,github,ubuntu" /><br>
     <img src="https://skillicons.dev/icons?i=python,fastapi,django,golang,java" /><br>
-    <img src="https://skillicons.dev/icons?i=postgres,mongodb,mysql,supabase" /><br>
+    <img src="https://skillicons.dev/icons?i=postgres,mongodb,mysql,supabase,redis,aws" /><br>
     <img src="https://skillicons.dev/icons?i=html,css,tailwind,react,nextjs" /><br>
 
 </div>
