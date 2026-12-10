@@ -3,7 +3,8 @@ name: Generate Snake
 # Update the contribution snake once a day.
 on:
   schedule:
-    - cron: "0 4 * * *"
+    - cron: "0 19 * * *"
+    - cron: "0 7 * * *" 
 
   # This command allows us to run the Action manually from the Actions tab.
   workflow_dispatch:
