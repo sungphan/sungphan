@@ -40,7 +40,7 @@
 
 <div align="center">
 
-![snake gif](https://github.com/sung2708/sung2708/blob/output/github-contribution-grid-snake.gif)
+![snake gif](https://github.com/sungphan/sungphan/blob/output/github-contribution-grid-snake.gif)
 
 </div>
 
@@ -49,10 +49,10 @@
 <!-- Updated daily by .github/workflows/update-readme-stats.yml -->
 <br>
 <div align="center">
-  <a href="#" title="sung2708">
+  <a href="#" title="sungphan">
     <img width="300" align="center" src="./profile/top-langs.svg"/>
   </a>
-  <a href="#" title="sung2708">
+  <a href="#" title="sungphan">
     <img width="415" align="right" src="./profile/stats.svg" />
   </a>
 </div>
