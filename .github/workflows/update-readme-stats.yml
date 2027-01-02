@@ -1,0 +1,48 @@
+name: Update README stats
+
+on:
+  schedule:
+    - cron: "0 20 * * *"
+    - cron: "0 8 * * *" 
+  workflow_dispatch:
+
+concurrency:
+  group: update-readme-stats
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: stats-organization/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21 # v2
+        with:
+          card: top-langs
+          options: username=sungphan&theme=nord&layout=compact&hide_border=true
+          path: profile/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - uses: stats-organization/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21 # v2
+        with:
+          card: stats
+          options: username=sungphan&theme=nord&show_icons=true&hide_border=true
+          path: profile/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Commit updated cards
+        run: |
+          git config user.name "sungphan"
+          git config user.email "aki18082002@gmail.com"
+          git add profile/stats.svg profile/top-langs.svg
+          git diff --cached --quiet || git commit -m "Update README stats"
+          git pull --rebase origin main
+          git push origin HEAD:main
